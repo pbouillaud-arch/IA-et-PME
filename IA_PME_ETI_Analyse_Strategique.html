@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA dans les PME & ETI — Analyse Stratégique 2025</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;line-height:1.6}
+.wrapper{max-width:960px;margin:0 auto;padding:2rem 1.5rem}
+header{background:#1a1a1a;color:#fff;padding:2rem 1.5rem;margin-bottom:2rem}
+header h1{font-size:22px;font-weight:500;margin-bottom:4px}
+header p{font-size:13px;opacity:0.6}
+.nav{display:flex;flex-wrap:wrap;gap:6px;padding:1rem;background:#fff;border-radius:12px;margin-bottom:1.5rem;position:sticky;top:12px;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.nav button{font-size:12px;padding:5px 12px;border:1px solid #ddd;border-radius:20px;cursor:pointer;background:transparent;color:#666;font-family:inherit;transition:all 0.15s}
+.nav button:hover{background:#f0f0f0}
+.nav button.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.section{display:none;background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.section.active{display:block}
+h2{font-size:20px;font-weight:500;margin-bottom:1rem;padding-bottom:8px;border-bottom:1px solid #eee}
+h3{font-size:11px;font-weight:600;margin:1.25rem 0 0.5rem;color:#888;text-transform:uppercase;letter-spacing:0.07em}
+p{font-size:13px;line-height:1.7;color:#555;margin-bottom:0.75rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
+@media(max-width:600px){.grid2,.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:1rem 1.25rem}
+.card.accent-blue{border-left:3px solid #378ADD}
+.card.accent-teal{border-left:3px solid #1D9E75}
+.card.accent-amber{border-left:3px solid #BA7517}
+.card.accent-red{border-left:3px solid #E24B4A}
+.card.accent-purple{border-left:3px solid #7F77DD}
+.metric{background:#f8f7f3;border-radius:8px;padding:1rem;text-align:center}
+.metric .val{font-size:28px;font-weight:500;line-height:1.2}
+.metric .lbl{font-size:12px;color:#666;margin-top:4px}
+.metric .sub{font-size:10px;color:#999;margin-top:2px}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:12px;font-weight:600}
+.badge.pilot{background:#E6F1FB;color:#0C447C}
+.badge.adopt{background:#EAF3DE;color:#27500A}
+.badge.std{background:#d4edda;color:#155724}
+.badge.low{background:#FFF3CD;color:#856404}
+.badge.alert{background:#fde8e8;color:#791F1F}
+.badge.neutral{background:#f0f0f0;color:#555}
+.tag-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tag-bar .lbl{font-size:12px;color:#333;min-width:200px}
+.bar-bg{flex:1;height:10px;background:#f0f0f0;border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px}
+.bar-val{font-size:12px;color:#666;min-width:40px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:1rem}
+th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#888;padding:8px 10px;border-bottom:1px solid #eee;text-align:left;background:#fafafa}
+td{padding:8px 10px;border-bottom:1px solid #f0f0f0;color:#333;font-size:12px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafafa}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.pill{font-size:11px;padding:3px 10px;border-radius:10px;border:1px solid #ddd;color:#555;background:#fafafa}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:16px;padding-bottom:2rem;position:relative}
+.tl-item:not(:last-child):before{content:'';position:absolute;left:18px;top:36px;bottom:0;width:1px;background:#e8e8e8}
+.tl-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;border:1px solid #ddd}
+.tl-dot.s1{background:#E6F1FB;color:#185FA5}
+.tl-dot.s2{background:#EAF3DE;color:#3B6D11}
+.tl-dot.s3{background:#EEEDFE;color:#534AB7}
+.tl-body{flex:1;padding-top:6px}
+.exec-bullet{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.exec-bullet:last-child{border-bottom:none}
+.exec-bullet .ico{width:22px;height:22px;border-radius:50%;background:#E6F1FB;color:#185FA5;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px;font-weight:600}
+.exec-bullet .txt{font-size:13px;line-height:1.65;color:#333}
+.angle-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:1rem}
+.angle-title{font-size:14px;font-weight:500;margin-bottom:8px}
+.angle-section{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#aaa;margin:10px 0 4px}
+.angle-text{font-size:12px;color:#555;line-height:1.6}
+.frein-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.frein-item:last-child{border-bottom:none}
+.frein-rank{width:28px;height:28px;border-radius:50%;background:#f5f4f0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;margin-top:2px;color:#333}
+.vendor-card{background:#fafafa;border:1px solid #eee;border-radius:8px;padding:0.75rem 1rem}
+.vendor-card .type{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#aaa;margin-bottom:4px}
+.vendor-card .name{font-size:13px;font-weight:500;margin-bottom:4px}
+.vendor-card .desc{font-size:12px;color:#666}
+.kpi-freq{font-size:11px;color:#999;font-style:italic}
+.note{font-size:11px;color:#999;margin-top:8px;line-height:1.5}
+footer{text-align:center;padding:2rem;font-size:11px;color:#aaa;margin-top:1rem}
+</style>
+</head>
+<body>
+<header>
+  <div style="max-width:960px;margin:0 auto">
+    <h1>IA dans les PME & ETI françaises — Analyse Stratégique</h1>
+    <p>Rapport opérationnel · Données 2024–2025 · Sources : Bpifrance Le Lab, INSEE, McKinsey, Gartner</p>
+  </div>
+</header>
+
+<div class="wrapper">
+<div class="nav">
+  <button class="active" onclick="show('exec',this)">Résumé exécutif</button>
+  <button onclick="show('axes',this)">Axes d'analyse</button>
+  <button onclick="show('angles',this)">Angles stratégiques</button>
+  <button onclick="show('usages',this)">Cas d'usage</button>
+  <button onclick="show('adoption',this)">Adoption & tendances</button>
+  <button onclick="show('freins',this)">Freins & leviers</button>
+  <button onclick="show('roadmap',this)">Roadmap</button>
+  <button onclick="show('kpis',this)">KPIs & reporting</button>
+  <button onclick="show('vendors',this)">Vendors</button>
+  <button onclick="show('annexes',this)">Annexes</button>
+</div>
+
+<!-- EXEC -->
+<div id="exec" class="section active">
+  <h2>Résumé exécutif — IA dans les PME & ETI françaises</h2>
+  <div class="grid4" style="margin-bottom:1.5rem">
+    <div class="metric"><div class="val" style="color:#185FA5">32%</div><div class="lbl">PME/ETI utilisent l'IA</div><div class="sub">Bpifrance, déc. 2024 (n=1 209)</div></div>
+    <div class="metric"><div class="val" style="color:#3B6D11">31%</div><div class="lbl">Adoptent l'IA générative</div><div class="sub">vs 15% en 2023 (×2 en 1 an)</div></div>
+    <div class="metric"><div class="val" style="color:#BA7517">58%</div><div class="lbl">Jugent l'IA "indispensable"</div><div class="sub">à la survie à 3–5 ans</div></div>
+    <div class="metric"><div class="val" style="color:#A32D2D">57%</div><div class="lbl">Sans stratégie IA</div><div class="sub">Décalage conscience / action</div></div>
+  </div>
+  <h3>Principaux enseignements</h3>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="exec-bullet"><div class="ico">1</div><div class="txt"><strong>Prise de conscience sans passage à l'acte.</strong> 58 % des dirigeants jugent l'IA vitale à 3–5 ans, mais 57 % n'ont aucune stratégie. La majorité reste en phase exploratoire avec des outils gratuits (ChatGPT, Copilot), sans déploiement métier structuré.</div></div>
+    <div class="exec-bullet"><div class="ico">2</div><div class="txt"><strong>IA générative : adoption ×2 en 12 mois.</strong> De 15 % à 31 % entre 2023 et 2024 (Bpifrance). Les ETI progressent plus vite (+33 % en adoption structurée) mais restent en phase pilote. Les dépenses IA des entreprises françaises ont bondi de +430 % (Spendesk 2024).</div></div>
+    <div class="exec-bullet"><div class="ico">3</div><div class="txt"><strong>Fossé taille/secteur très marqué.</strong> 33 % des entreprises de 250+ salariés utilisent l'IA vs 9 % pour les moins de 50 (INSEE 2024). Secteur info-com : 42 %. Construction, transport, hôtellerie : &lt;5 %.</div></div>
+    <div class="exec-bullet"><div class="ico">4</div><div class="txt"><strong>94 % optimisent l'existant, pas la croissance.</strong> L'IA sert principalement à réduire les coûts et améliorer les opérations. Très peu d'entreprises l'utilisent pour conquérir de nouveaux marchés ou différencier leur offre.</div></div>
+    <div class="exec-bullet"><div class="ico">5</div><div class="txt"><strong>Le dirigeant est le seul pilote dans 73 % des cas.</strong> Risque d'adoption fragile sans implication des équipes. Le "shadow AI" (usage non encadré par les salariés) est cité comme risque par 33 % des répondants.</div></div>
+    <div class="exec-bullet"><div class="ico">6</div><div class="txt"><strong>Le premier frein est humain, pas technologique.</strong> 57 % des dirigeants d'ETI citent la résistance interne comme obstacle principal en 2025. La culture data est le prérequis souvent absent : 43 % des PME/ETI ne s'appuient pas encore sur la donnée pour piloter.</div></div>
+  </div>
+  <h3>Recommandations prioritaires</h3>
+  <div class="grid2">
+    <div class="card accent-blue"><strong style="font-size:13px">Pour les PME</strong><p style="margin-top:8px">Commencer par 1 cas d'usage métier à ROI rapide (&lt;6 mois) : automatisation de devis, réponse SAV, résumé de réunions. Privilégier les outils SaaS clés-en-main (Copilot 365, Notion AI). Budget pilote : 5–15 k€. Désigner un "référent IA" interne.</p></div>
+    <div class="card accent-teal"><strong style="font-size:13px">Pour les ETI</strong><p style="margin-top:8px">Formaliser une feuille de route IA sur 18–36 mois. Structurer la gouvernance des données avant tout déploiement large. Mettre en place un CoE (Centre d'excellence IA) avec DSI + métiers. Budget : 100–500 k€/an. Mesurer le ROI à 90 jours sur chaque pilote.</p></div>
+  </div>
+</div>
+
+<!-- AXES -->
+<div id="axes" class="section">
+  <h2>Axes d'analyse</h2>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="card accent-blue">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><strong style="font-size:14px">1. Fonctions métiers ciblées</strong><span class="badge pilot">Transversal</span></div>
+      <p style="margin-top:8px">Identifier quelles fonctions (vente, marketing, ops, finance, RH, R&D, SAV) sont prioritaires selon le secteur et la maturité.</p>
+      <div style="font-size:12px;color:#555;margin-top:6px"><strong>Enjeu PME/ETI :</strong> Ressources limitées → cibler d'abord la fonction à impact maximal.</div>
+      <div style="font-size:12px;margin-top:6px"><strong>KPIs :</strong> % de collaborateurs utilisant l'IA par fonction, nb de processus automatisés, gain temps/FTE.</div>
+      <div class="pill-row"><span class="pill">Génération de leads</span><span class="pill">Prévision des ventes</span><span class="pill">RH : présélection CV</span><span class="pill">Finance : détection anomalies</span></div>
+    </div>
+    <div class="card accent-teal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><strong style="font-size:14px">2. Technologies & outils déployés</strong><span class="badge neutral">Infra & stack</span></div>
+      <p style="margin-top:8px">Cartographier le socle technologique : IA générative, ML, NLP, vision par ordinateur, RPA, BI augmentée.</p>
+      <div style="font-size:12px;color:#555;margin-top:6px"><strong>Enjeu PME/ETI :</strong> Éviter la sur-ingénierie. La plupart des besoins PME sont couverts par des API cloud (OpenAI, Azure AI, Google Vertex).</div>
+      <div style="font-size:12px;margin-top:6px"><strong>KPIs :</strong> Nb d'outils IA actifs, taux d'intégration dans le SI, coût par utilisateur actif.</div>
+      <div class="pill-row"><span class="pill">GPT-4o / Claude</span><span class="pill">Copilot 365</span><span class="pill">HubSpot AI</span><span class="pill">Power BI</span><span class="pill">Make / Zapier</span></div>
+    </div>
+    <div class="card accent-amber">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><strong style="font-size:14px">3. Maturité numérique & culture data</strong><span class="badge low">Prérequis</span></div>
+      <p style="margin-top:8px">L'IA n'est pas utilisable sans données fiables, structurées et accessibles. La maturité data est le vrai prérequis stratégique.</p>
+      <div style="font-size:12px;color:#555;margin-top:6px"><strong>Enjeu :</strong> 43 % des PME/ETI ne s'appuient pas sur l'analyse de données pour piloter. C'est le frein structurel N°1.</div>
+      <div style="font-size:12px;margin-top:6px"><strong>KPIs :</strong> Score de maturité data (0–5), % de données centralisées, nb de dashboards actifs.</div>
+      <div class="pill-row"><span class="pill">Data Quality Index</span><span class="pill">CRM actif ?</span><span class="pill">ERP connecté ?</span><span class="pill">Entrepôt de données</span></div>
+    </div>
+    <div class="card accent-purple">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><strong style="font-size:14px">4. Gouvernance & conformité</strong><span class="badge alert">Urgent EU AI Act</span></div>
+      <p style="margin-top:8px">Cadre politique interne IA, RGPD, EU AI Act (entré en vigueur août 2024), gestion des risques et du shadow AI.</p>
+      <div style="font-size:12px;color:#555;margin-top:6px"><strong>Enjeu :</strong> 33 % des dirigeants citent le risque de mauvais usage des données comme frein. L'EU AI Act impose des obligations par niveau de risque.</div>
+      <div style="font-size:12px;margin-top:6px"><strong>KPIs :</strong> Existence d'une politique IA formelle (O/N), % salariés sensibilisés RGPD, nb d'incidents data reportés.</div>
+      <div class="pill-row"><span class="pill">Charte IA interne</span><span class="pill">Registre des traitements</span><span class="pill">DPO désigné</span></div>
+    </div>
+    <div class="card accent-red">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><strong style="font-size:14px">5. Coûts, ROI & financement</strong><span class="badge neutral">Finance</span></div>
+      <p style="margin-top:8px">Modélisation TCO, identification des aides (Bpifrance, crédit impôt, subventions régionales), mesure du ROI.</p>
+      <div style="font-size:12px;color:#555;margin-top:6px"><strong>Enjeu :</strong> Seuls 2 % des industriels français estiment que l'IA a généré le meilleur ROI en 2024. L'industrialisation fait défaut.</div>
+      <div style="font-size:12px;margin-top:6px"><strong>KPIs :</strong> ROI à 90j / 12 mois, coût par cas d'usage déployé, délai d'amortissement.</div>
+      <div class="pill-row"><span class="pill">Bpifrance Prêt Transformation</span><span class="pill">Crédit Impôt Innovation</span><span class="pill">French Tech</span></div>
+    </div>
+    <div class="card accent-blue">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><strong style="font-size:14px">6. Compétences & organisation</strong><span class="badge low">Frein majeur</span></div>
+      <p style="margin-top:8px">Identification des besoins en compétences IA, plan de formation, recrutement de profils data/IA, conduite du changement.</p>
+      <div style="font-size:12px;color:#555;margin-top:6px"><strong>Enjeu :</strong> 38 % des dirigeants ont engagé un plan de montée en compétences IA. La résistance interne reste le 1er obstacle cité.</div>
+      <div style="font-size:12px;margin-top:6px"><strong>KPIs :</strong> % salariés formés à l'IA, nb de "IA champions" internes, NPS formation.</div>
+      <div class="pill-row"><span class="pill">Référent IA</span><span class="pill">CoE IA</span><span class="pill">Plan de formation</span><span class="pill">CDO</span></div>
+    </div>
+    <div class="card accent-teal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><strong style="font-size:14px">7. Sécurité & cybersécurité</strong><span class="badge alert">Priorité 2025</span></div>
+      <p style="margin-top:8px">Gestion des risques liés aux LLM (hallucinations, prompt injection, fuite de données), conformité NIS2, tests de pénétration.</p>
+      <div style="font-size:12px;color:#555;margin-top:6px"><strong>Enjeu :</strong> 56 % des industriels font de la cybersécurité leur usage IA N°1. Les pentests ont doublé chez les ETI en 2024. Seulement 18 % ont un RSSI dédié.</div>
+      <div style="font-size:12px;margin-top:6px"><strong>KPIs :</strong> Nb d'incidents IA-related, couverture NIS2, plan de réponse aux incidents.</div>
+      <div class="pill-row"><span class="pill">RSSI externalisé</span><span class="pill">Zero Trust</span><span class="pill">Pentest semestriel</span></div>
+    </div>
+    <div class="card accent-amber">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><strong style="font-size:14px">8. Réglementation & éthique</strong><span class="badge adopt">EU AI Act</span></div>
+      <p style="margin-top:8px">Anticipation de l'EU AI Act, classification des systèmes IA par niveau de risque, obligations documentaires et de transparence.</p>
+      <div style="font-size:12px;color:#555;margin-top:6px"><strong>Enjeu :</strong> L'EU AI Act s'applique progressivement 2024–2027. Les systèmes "haut risque" (RH, crédit, santé) ont les obligations les plus lourdes.</div>
+      <div style="font-size:12px;margin-top:6px"><strong>KPIs :</strong> Cartographie systèmes IA par niveau de risque, % de documentation conforme.</div>
+      <div class="pill-row"><span class="pill">Système à haut risque</span><span class="pill">Explicabilité (XAI)</span><span class="pill">Audit IA</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ANGLES -->
+<div id="angles" class="section">
+  <h2>Angles stratégiques (8 perspectives décisionnelles)</h2>
+  <div class="grid2">
+    <div class="angle-card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:#185FA5"></div><div class="angle-title">1. ROI rapide (Quick Wins)</div></div>
+      <div class="angle-section">Opportunités</div><div class="angle-text">Automatisation de tâches répétitives (rédaction, saisie, résumés), gain 15–30 % de temps sur les fonctions admin. Outils SaaS déployables en moins de 4 semaines.</div>
+      <div class="angle-section">Risques</div><div class="angle-text">Pilotite aiguë : multiplicité de PoC non industrialisés. Risque de déception si attentes mal cadrées.</div>
+      <div class="angle-section">Métriques de succès</div><div class="angle-text">ROI à 90 jours, heures économisées/mois, taux d'adoption &gt;60 %.</div>
+    </div>
+    <div class="angle-card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><div class="angle-title">2. Automatisation back-office</div></div>
+      <div class="angle-section">Opportunités</div><div class="angle-text">RPA + IA pour la comptabilité, paie, gestion documentaire. Réduction des erreurs de saisie de 40–60 %. Libération de 1–2 ETP par PME sur les fonctions supports.</div>
+      <div class="angle-section">Risques</div><div class="angle-text">Résistance des équipes concernées. Complexité d'intégration avec ERP existants (SAP, Sage, Cegid).</div>
+      <div class="angle-section">Métriques</div><div class="angle-text">Coût de traitement par document, taux d'erreur avant/après, délai de clôture comptable.</div>
+    </div>
+    <div class="angle-card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:#7F77DD"></div><div class="angle-title">3. Augmentation force commerciale</div></div>
+      <div class="angle-section">Opportunités</div><div class="angle-text">Scoring de leads, personnalisation des offres, génération de propositions commerciales, coaching conversationnel. +20–30 % de productivité commerciale estimée (McKinsey).</div>
+      <div class="angle-section">Risques</div><div class="angle-text">Dépendance aux CRM bien remplis. Risque de déshumanisation de la relation client.</div>
+      <div class="angle-section">Métriques</div><div class="angle-text">Taux de conversion, nb de leads traités/commercial, durée du cycle de vente.</div>
+    </div>
+    <div class="angle-card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:#BA7517"></div><div class="angle-title">4. Différenciation produit / R&D</div></div>
+      <div class="angle-section">Opportunités</div><div class="angle-text">IA générative pour le prototypage rapide, analyse des retours clients, co-création produit. 36 % des industriels utilisent l'IA pour concevoir de nouveaux produits.</div>
+      <div class="angle-section">Risques</div><div class="angle-text">Propriété intellectuelle des outputs IA. Fiabilité non validée. Investissement R&D lourd si sur-mesure.</div>
+      <div class="angle-section">Métriques</div><div class="angle-text">Délai de mise sur le marché (TTM), nb de prototypes générés, taux de succès des nouveaux produits.</div>
+    </div>
+    <div class="angle-card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:#D85A30"></div><div class="angle-title">5. Optimisation supply chain</div></div>
+      <div class="angle-section">Opportunités</div><div class="angle-text">Prévision de la demande, maintenance prédictive, optimisation des tournées. Ex. Heppner (ETI logistique) utilise l'IA pour fluidifier la chaîne d'approvisionnement.</div>
+      <div class="angle-section">Risques</div><div class="angle-text">Données fournisseurs souvent fragmentées. Interopérabilité complexe avec les SI partenaires.</div>
+      <div class="angle-section">Métriques</div><div class="angle-text">Taux de rupture de stock, coût logistique/unité, délai moyen de livraison, MTBF.</div>
+    </div>
+    <div class="angle-card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:#A32D2D"></div><div class="angle-title">6. Conformité & éthique IA</div></div>
+      <div class="angle-section">Opportunités</div><div class="angle-text">Positionnement différenciant sur la confiance (IA explicable, souveraine). Avance concurrentielle dans les secteurs réglementés (finance, santé, RH).</div>
+      <div class="angle-section">Risques</div><div class="angle-text">Coûts de conformité EU AI Act non anticipés. Risque juridique si système IA haut risque non documenté.</div>
+      <div class="angle-section">Métriques</div><div class="angle-text">% systèmes IA documentés, délai de mise en conformité, nb d'audits réussis.</div>
+    </div>
+    <div class="angle-card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:#0F6E56"></div><div class="angle-title">7. Expérience client & SAV augmenté</div></div>
+      <div class="angle-section">Opportunités</div><div class="angle-text">Chatbots intelligents 24/7, résolution au 1er contact, analyse de sentiment. Réduction coûts SAV 20–40 %.</div>
+      <div class="angle-section">Risques</div><div class="angle-text">Insatisfaction si l'IA répond mal. Nécessite une base de connaissance structurée en amont.</div>
+      <div class="angle-section">Métriques</div><div class="angle-text">CSAT, temps de résolution, taux de transfert vers humain, coût/contact.</div>
+    </div>
+    <div class="angle-card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:#534AB7"></div><div class="angle-title">8. Capital humain & RH augmentées</div></div>
+      <div class="angle-section">Opportunités</div><div class="angle-text">Présélection CV, onboarding personnalisé, détection d'attrition, formation adaptative. Réduction de 30–50 % du temps de tri des candidatures.</div>
+      <div class="angle-section">Risques</div><div class="angle-text">Biais algorithmiques. Systèmes classés "haut risque" par l'EU AI Act. Acceptabilité salariés.</div>
+      <div class="angle-section">Métriques</div><div class="angle-text">Délai de recrutement, taux de turnover, taux d'engagement, coût par embauche.</div>
+    </div>
+  </div>
+</div>
+
+<!-- USAGES -->
+<div id="usages" class="section">
+  <h2>Cartographie des cas d'usage par fonction</h2>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Fonction</th><th>Cas d'usage</th><th>Impact attendu</th><th>Difficulté / Délai</th><th>Coût estimatif</th><th>Maturité</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Vente</strong></td><td>Scoring et qualification de leads, génération de propositions, prévision pipeline</td><td>+20–30 % productivité commerciale, +15 % taux de conversion</td><td>Moyenne / 2–4 mois</td><td>3–20 k€/an</td><td><span class="badge adopt">Adoption</span></td></tr>
+      <tr><td><strong>Marketing</strong></td><td>Génération de contenu (texte, image), personnalisation campagnes, SEO augmenté, analyse concurrentielle</td><td>–40 % temps production contenu, +25 % CTR</td><td>Faible / 1–6 sem.</td><td>500–5 k€/an</td><td><span class="badge std">Standard</span></td></tr>
+      <tr><td><strong>Opérations</strong></td><td>Maintenance prédictive, optimisation des stocks, prévision de la demande, contrôle qualité vision</td><td>–20 % coûts maintenance, –15 % ruptures de stock</td><td>Élevée / 6–18 mois</td><td>30–300 k€</td><td><span class="badge pilot">Pilote</span></td></tr>
+      <tr><td><strong>Finance</strong></td><td>Détection de fraudes et anomalies, OCR comptable, prévisions de trésorerie, clôture automatisée</td><td>–60 % temps saisie, détection 95 %+ anomalies</td><td>Moyenne / 3–6 mois</td><td>5–30 k€/an</td><td><span class="badge adopt">Adoption</span></td></tr>
+      <tr><td><strong>RH</strong></td><td>Tri CV, entretiens assistés, onboarding, formation adaptative, analyse d'engagement</td><td>–50 % temps recrutement, –15 % turnover</td><td>Moyenne / 2–4 mois</td><td>5–50 k€/an</td><td><span class="badge pilot">Pilote</span></td></tr>
+      <tr><td><strong>R&D / Innovation</strong></td><td>Génération de concepts, analyse brevets, assistance au codage, simulation</td><td>–30 % TTM, +nb prototypes/sprint</td><td>Élevée / 6–24 mois</td><td>20–200 k€</td><td><span class="badge pilot">Pilote</span></td></tr>
+      <tr><td><strong>SAV</strong></td><td>Chatbot 24/7, résolution au 1er contact, analyse sentiment, base de connaissance auto-enrichie</td><td>–30 % coût/contact, +20 pts CSAT</td><td>Faible–moyenne / 1–4 mois</td><td>3–25 k€/an</td><td><span class="badge adopt">Adoption</span></td></tr>
+      <tr><td><strong>Direction</strong></td><td>Résumé de réunions, veille automatisée, analyse de rapports, aide à la décision</td><td>–30 % temps réunions, meilleure prise de décision</td><td>Faible / 2–4 sem.</td><td>0–3 k€/an</td><td><span class="badge std">Standard</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Maturité : Pilote = &lt;20 % des PME/ETI l'ont déployé en production | Adoption = 20–50 % | Standard = &gt;50 %. Coûts indicatifs hors coûts internes (temps équipes).</p>
+</div>
+
+<!-- ADOPTION -->
+<div id="adoption" class="section">
+  <h2>Adoption & tendances chiffrées</h2>
+  <h3>Taux d'adoption IA par taille d'entreprise (France, 2024)</h3>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="tag-bar"><div class="lbl">250+ salariés (ETI/GE)</div><div class="bar-bg"><div class="bar-fill" style="width:33%;background:#185FA5"></div></div><div class="bar-val">33 %</div></div>
+    <div class="tag-bar"><div class="lbl">50–249 salariés (PME)</div><div class="bar-bg"><div class="bar-fill" style="width:15%;background:#378ADD"></div></div><div class="bar-val">15 %</div></div>
+    <div class="tag-bar"><div class="lbl">10–49 salariés (TPE+)</div><div class="bar-bg"><div class="bar-fill" style="width:9%;background:#85B7EB"></div></div><div class="bar-val">9 %</div></div>
+    <p class="note">Source : INSEE, enquête TIC entreprises 2024. L'écart entre 250+ et -50 salariés s'est élargi de 16 à 24 pts entre 2023 et 2024.</p>
+  </div>
+  <h3>Taux d'adoption par secteur (France, 2024)</h3>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="tag-bar"><div class="lbl">Info-communication</div><div class="bar-bg"><div class="bar-fill" style="width:42%;background:#1D9E75"></div></div><div class="bar-val">42 %</div></div>
+    <div class="tag-bar"><div class="lbl">Services aux entreprises</div><div class="bar-bg"><div class="bar-fill" style="width:22%;background:#5DCAA5"></div></div><div class="bar-val">~22 %</div></div>
+    <div class="tag-bar"><div class="lbl">Industrie</div><div class="bar-bg"><div class="bar-fill" style="width:15%;background:#9FE1CB"></div></div><div class="bar-val">~15 %</div></div>
+    <div class="tag-bar"><div class="lbl">Commerce</div><div class="bar-bg"><div class="bar-fill" style="width:10%;background:#C1EDDF"></div></div><div class="bar-val">~10 %</div></div>
+    <div class="tag-bar"><div class="lbl">Construction / Transport / Hôtellerie</div><div class="bar-bg"><div class="bar-fill" style="width:5%;background:#e5f7f1"></div></div><div class="bar-val">&lt;5 %</div></div>
+    <p class="note">Source : INSEE 2024. Secteurs marqués ~ : hypothèse de calcul à partir de moyennes sectorielles Eurostat.</p>
+  </div>
+  <h3>Technologies IA les plus déployées</h3>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="tag-bar"><div class="lbl">NLP / Analyse texte</div><div class="bar-bg"><div class="bar-fill" style="width:44%;background:#7F77DD"></div></div><div class="bar-val">44 %</div></div>
+    <div class="tag-bar"><div class="lbl">Machine learning (ML)</div><div class="bar-bg"><div class="bar-fill" style="width:41%;background:#AFA9EC"></div></div><div class="bar-val">41 %</div></div>
+    <div class="tag-bar"><div class="lbl">IA générative (PME/ETI)</div><div class="bar-bg"><div class="bar-fill" style="width:31%;background:#CECBF6"></div></div><div class="bar-val">31 %</div></div>
+    <div class="tag-bar"><div class="lbl">Vision par ordinateur</div><div class="bar-bg"><div class="bar-fill" style="width:18%;background:#EEEDFE"></div></div><div class="bar-val">~18 %</div></div>
+    <p class="note">Source : INSEE 2024 (NLP, ML) ; Bpifrance Le Lab 2025 (IA générative).</p>
+  </div>
+  <h3>Signaux forts 2025–2026</h3>
+  <div class="grid2">
+    <div class="card accent-blue"><strong style="font-size:13px">Budget IA ×5 en 2 ans</strong><p style="margin-top:6px">Dépenses IA entreprises françaises : +430 % entre 2023 et 2024 (Spendesk). Gartner anticipe +21 % des services IT liés à l'IA en Europe en 2025. 84 % des DSI augmentent leur budget IA.</p></div>
+    <div class="card accent-teal"><strong style="font-size:13px">SaaS & API : modèle dominant</strong><p style="margin-top:6px">Les ETI basculent vers des solutions SaaS/API intégrables. Plus accessibles, scalables, sans coûts de développement sur-mesure.</p></div>
+    <div class="card accent-amber"><strong style="font-size:13px">IA agentique en émergence</strong><p style="margin-top:6px">Les agents IA autonomes émergent en 2025 dans les grandes ETI. PME : horizon 2026–2027 pour les premiers déploiements métiers.</p></div>
+    <div class="card accent-purple"><strong style="font-size:13px">IA souveraine & frugale</strong><p style="margin-top:6px">Montée de Mistral AI comme alternative souveraine. Enjeux énergétiques : pression pour des modèles frugaux. Déploiement on-premise pour les données sensibles.</p></div>
+  </div>
+</div>
+
+<!-- FREINS -->
+<div id="freins" class="section">
+  <h2>Freins & leviers</h2>
+  <div class="card">
+    <h3 style="margin-top:0;margin-bottom:0.75rem">Freins priorisés (par fréquence de citation)</h3>
+    <div class="frein-item">
+      <div class="frein-rank">1</div>
+      <div><strong style="font-size:13px">Résistance interne au changement</strong> <span class="badge alert" style="font-size:10px">57 % ETI</span><div style="font-size:12px;color:#555;margin-top:4px">Premier obstacle cité. Les salariés craignent pour leurs emplois. Frein humain, pas technologique.<br><strong>Levier :</strong> Co-construction avec les équipes, formation en situation de travail, communication sur l'augmentation vs remplacement.</div></div>
+    </div>
+    <div class="frein-item">
+      <div class="frein-rank">2</div>
+      <div><strong style="font-size:13px">Risque de fuite de données / shadow AI</strong> <span class="badge alert" style="font-size:10px">33 %</span><div style="font-size:12px;color:#555;margin-top:4px">Partage accidentel de données confidentielles dans des outils IA non supervisés.<br><strong>Levier :</strong> Charte IA interne, déploiement d'outils en environnement privé (Azure OpenAI, Copilot Entreprise), formation RGPD.</div></div>
+    </div>
+    <div class="frein-item">
+      <div class="frein-rank">3</div>
+      <div><strong style="font-size:13px">Difficulté à identifier les cas d'usage</strong> <span class="badge low" style="font-size:10px">23 %</span><div style="font-size:12px;color:#555;margin-top:4px">75 % des dirigeants de TPE/PME ne trouvent pas leurs cas d'usage (Bpifrance 2025).<br><strong>Levier :</strong> Atelier "IA sprint" avec les équipes métier, accompagnement par un conseil externe, benchmark sectoriel.</div></div>
+    </div>
+    <div class="frein-item">
+      <div class="frein-rank">4</div>
+      <div><strong style="font-size:13px">Absence de culture data</strong> <span class="badge low" style="font-size:10px">43 % sans analyse data</span><div style="font-size:12px;color:#555;margin-top:4px">Sans données fiables et structurées, l'IA ne peut pas fonctionner. Prérequis structurel souvent sous-estimé.<br><strong>Levier :</strong> Audit data, mise en place d'un CRM + ERP connecté, nommination d'un Data Owner.</div></div>
+    </div>
+    <div class="frein-item">
+      <div class="frein-rank">5</div>
+      <div><strong style="font-size:13px">Coûts et ROI incertains</strong> <span class="badge low" style="font-size:10px">Financier</span><div style="font-size:12px;color:#555;margin-top:4px">Seuls 2 % des industriels estiment que l'IA a généré le meilleur ROI en 2024.<br><strong>Levier :</strong> PoC cadré sur 90 jours avec métriques prédéfinies, aides Bpifrance, crédit impôt innovation.</div></div>
+    </div>
+    <div class="frein-item">
+      <div class="frein-rank">6</div>
+      <div><strong style="font-size:13px">Manque de compétences internes</strong> <span class="badge low" style="font-size:10px">38 % en formation</span><div style="font-size:12px;color:#555;margin-top:4px">Pénurie de profils data/IA. Les PME ne peuvent pas se payer un CDO ou data scientist en interne.<br><strong>Levier :</strong> Formation des équipes existantes, recours à des prestataires, RSSI externalisé.</div></div>
+    </div>
+    <div class="frein-item">
+      <div class="frein-rank">7</div>
+      <div><strong style="font-size:13px">Complexité réglementaire (EU AI Act + RGPD)</strong> <span class="badge neutral" style="font-size:10px">Juridique</span><div style="font-size:12px;color:#555;margin-top:4px">EU AI Act impose des obligations progressives 2024–2027. Méconnaissance généralisée dans les PME.<br><strong>Levier :</strong> Audit de conformité IA (DPO), cartographie des systèmes IA par niveau de risque, veille réglementaire.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div id="roadmap" class="section">
+  <h2>Roadmap recommandée</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot s1">6m</div>
+      <div class="tl-body">
+        <strong style="font-size:14px">Phase 1 — Exploration & Quick Wins (0–6 mois)</strong>
+        <div style="font-size:12px;color:#555;margin-top:8px;line-height:1.8">
+          <strong>Actions :</strong> Audit des données existantes · Identification de 2–3 cas d'usage à ROI rapide · Déploiement d'outils SaaS (Copilot 365, ChatGPT Entreprise, HubSpot AI) · Formation initiale des équipes clés · Nommination d'un "Référent IA"<br>
+          <strong>Budget PME :</strong> 5–15 k€ &nbsp;·&nbsp; <strong>Budget ETI :</strong> 20–80 k€<br>
+          <strong>Profils RH :</strong> 1 référent IA (mi-temps) + prestataire conseil (5–10 j)<br>
+          <strong>Livrable :</strong> 1 PoC validé en production, métriques de ROI documentées
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot s2">18m</div>
+      <div class="tl-body">
+        <strong style="font-size:14px">Phase 2 — Industrialisation & Structuration (6–18 mois)</strong>
+        <div style="font-size:12px;color:#555;margin-top:8px;line-height:1.8">
+          <strong>Actions :</strong> Déploiement de 3–5 cas d'usage validés · Mise en place d'une gouvernance IA (charte, RGPD, EU AI Act) · Construction d'un socle data (CRM+ERP connectés) · Plan de formation 100 % des équipes concernées · Mise en place des KPIs de suivi<br>
+          <strong>Budget PME :</strong> 30–100 k€ &nbsp;·&nbsp; <strong>Budget ETI :</strong> 100–500 k€<br>
+          <strong>Profils RH :</strong> 1 Data Analyst ou CDO + intégrateur SI + RSSI externalisé<br>
+          <strong>Livrable :</strong> Roadmap IA formalisée, tableau de bord IA en production
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot s3">36m</div>
+      <div class="tl-body">
+        <strong style="font-size:14px">Phase 3 — Transformation & Différenciation (18–36 mois)</strong>
+        <div style="font-size:12px;color:#555;margin-top:8px;line-height:1.8">
+          <strong>Actions :</strong> IA intégrée dans les processus cœur de métier · Exploration des agents IA autonomes · Différenciation produit/service par l'IA · Conformité EU AI Act complète · Mise en place d'un CoE (Centre d'Excellence IA)<br>
+          <strong>Budget PME :</strong> 50–200 k€/an &nbsp;·&nbsp; <strong>Budget ETI :</strong> 500 k€–2 M€/an<br>
+          <strong>Profils RH :</strong> CDO + Data Scientists + IA Product Manager + CoE IA (2–5 pers.)<br>
+          <strong>Livrable :</strong> IA comme avantage concurrentiel mesurable, rapport ESG & IA publié
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KPIS -->
+<div id="kpis" class="section">
+  <h2>Mesures de performance & reporting</h2>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Dimension</th><th>KPI</th><th>Cible indicative</th><th>Fréquence</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Adoption</td><td>% collaborateurs utilisant l'IA / semaine</td><td>&gt;50 % à 12 mois</td><td><span class="kpi-freq">Mensuelle</span></td><td>Logs outils IA</td></tr>
+      <tr><td>Adoption</td><td>Nb de processus automatisés en production</td><td>+3 à 6 mois, +8 à 18 mois</td><td><span class="kpi-freq">Trimestrielle</span></td><td>SI / DSI</td></tr>
+      <tr><td>ROI</td><td>Heures économisées par FTE / mois</td><td>5–15h/mois par utilisateur</td><td><span class="kpi-freq">Mensuelle</span></td><td>Enquête équipes</td></tr>
+      <tr><td>ROI</td><td>Coût par cas d'usage déployé</td><td>Benchmark vs budget initial</td><td><span class="kpi-freq">Par projet</span></td><td>Comptabilité</td></tr>
+      <tr><td>ROI</td><td>Délai d'amortissement (mois)</td><td>&lt;12 mois pour Quick Wins</td><td><span class="kpi-freq">Trimestrielle</span></td><td>Contrôle de gestion</td></tr>
+      <tr><td>Qualité</td><td>Taux d'erreur avant/après automatisation</td><td>–40 % minimum</td><td><span class="kpi-freq">Mensuelle</span></td><td>QA / Ops</td></tr>
+      <tr><td>Commercial</td><td>Taux de conversion leads IA-assistés</td><td>+15 % vs baseline</td><td><span class="kpi-freq">Mensuelle</span></td><td>CRM</td></tr>
+      <tr><td>SAV</td><td>CSAT / score satisfaction client</td><td>+10–20 pts</td><td><span class="kpi-freq">Mensuelle</span></td><td>Enquêtes clients</td></tr>
+      <tr><td>SAV</td><td>Taux de résolution au 1er contact</td><td>&gt;70 %</td><td><span class="kpi-freq">Hebdomadaire</span></td><td>Helpdesk</td></tr>
+      <tr><td>Gouvernance</td><td>% systèmes IA documentés (EU AI Act)</td><td>100 % à 24 mois</td><td><span class="kpi-freq">Semestrielle</span></td><td>DPO / Juridique</td></tr>
+      <tr><td>Gouvernance</td><td>Nb d'incidents data / shadow AI</td><td>0 incident majeur / an</td><td><span class="kpi-freq">Mensuelle</span></td><td>RSSI</td></tr>
+      <tr><td>Compétences</td><td>% salariés formés à l'IA</td><td>100 % à 18 mois</td><td><span class="kpi-freq">Trimestrielle</span></td><td>RH / SIRH</td></tr>
+      <tr><td>Stratégie</td><td>Score de maturité IA (0–5)</td><td>3/5 à 18 mois, 4/5 à 36 mois</td><td><span class="kpi-freq">Semestrielle</span></td><td>Auto-évaluation + audit</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Reporting suggéré : tableau de bord mensuel pour la direction (4 KPIs clés) + rapport trimestriel complet pour le COMEX + revue semestrielle de la roadmap.</p>
+</div>
+
+<!-- VENDORS -->
+<div id="vendors" class="section">
+  <h2>Vendors & écosystème IA</h2>
+  <h3>Types de prestataires & positionnement</h3>
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="vendor-card"><div class="type">Cloud Providers</div><div class="name">Microsoft Azure AI · Google Vertex · AWS Bedrock</div><div class="desc">Infrastructure IA + modèles hébergés. Recommandé pour ETI avec DSI. Offre sécurité, conformité RGPD, SLA. Coût : pay-as-you-go.</div></div>
+    <div class="vendor-card"><div class="type">Éditeurs SaaS IA</div><div class="name">HubSpot AI · Salesforce Einstein · Sage Copilot</div><div class="desc">IA intégrée dans les outils métier existants. Déploiement rapide. Idéal PME. Abonnement mensuel 30–200 €/utilisateur.</div></div>
+    <div class="vendor-card"><div class="type">IA Générative</div><div class="name">OpenAI (GPT-4o) · Anthropic Claude · Mistral AI</div><div class="desc">LLMs via API. Mistral = option souveraine française. Copilot 365 = porte d'entrée privilégiée pour les PME sur Office.</div></div>
+    <div class="vendor-card"><div class="type">Automatisation</div><div class="name">Make (ex-Integromat) · Zapier · n8n</div><div class="desc">Connecteurs no-code / low-code pour orchestrer les flux IA. Parfaits pour PME sans DSI. Budget : 50–500 €/mois.</div></div>
+    <div class="vendor-card"><div class="type">Intégrateurs SI</div><div class="name">Capgemini · Wavestone · Devoteam · Accenture</div><div class="desc">Déploiements complexes, intégration ERP/CRM. Tarifs 1 000–2 500 €/j. Pour ETI avec budget IT &gt;200 k€/an.</div></div>
+    <div class="vendor-card"><div class="type">Startups IA verticales</div><div class="name">Dust.tt · Nabla (santé) · Spendesk AI · Payfit</div><div class="desc">Solutions sectorielles agiles. Tarifs PME-friendly. Plus de 1 000 startups françaises recensées en 2025.</div></div>
+    <div class="vendor-card"><div class="type">Conseil & Formation</div><div class="name">Bpifrance · CCI · OPCO · France Num</div><div class="desc">Accompagnement subventionné pour PME. Diagnostics numériques, formations financées, aide à l'identification des cas d'usage.</div></div>
+    <div class="vendor-card"><div class="type">BI & Data</div><div class="name">Power BI · Tableau · Qlik · Metabase</div><div class="desc">Prérequis data : analytics avant IA. Power BI recommandé pour l'écosystème Microsoft (dominant chez les PME françaises).</div></div>
+  </div>
+  <h3>Critères de sélection vendor</h3>
+  <div class="pill-row">
+    <span class="pill">Conformité RGPD / hébergement EU</span>
+    <span class="pill">Intégration avec SI existant</span>
+    <span class="pill">Support francophone</span>
+    <span class="pill">Pricing PME-friendly</span>
+    <span class="pill">Références sectorielles</span>
+    <span class="pill">Roadmap produit transparente</span>
+    <span class="pill">PoC gratuit ou limité disponible</span>
+    <span class="pill">Propriété des données garantie</span>
+  </div>
+</div>
+
+<!-- ANNEXES -->
+<div id="annexes" class="section">
+  <h2>Annexes pratiques</h2>
+  <h3>Template 1-pager Comité de Direction</h3>
+  <div class="card" style="margin-bottom:1.5rem">
+    <div class="grid2" style="font-size:12px;gap:16px">
+      <div><strong>Contexte & enjeu</strong><p style="margin-top:4px">Pourquoi l'IA maintenant ? Quelle opportunité ou menace concurrentielle ?</p></div>
+      <div><strong>Cas d'usage retenu</strong><p style="margin-top:4px">Fonction ciblée, processus concerné, périmètre du pilote.</p></div>
+      <div><strong>Impact attendu</strong><p style="margin-top:4px">Gain temps/coût (€ ou heures), amélioration qualité, CA additionnel. Chiffrer.</p></div>
+      <div><strong>Investissement</strong><p style="margin-top:4px">Budget (outils + intégrateur + formation), durée du PoC, ressources internes mobilisées.</p></div>
+      <div><strong>Risques & mitigation</strong><p style="margin-top:4px">Top 3 risques + plan de réponse (RGPD, adoption, technique).</p></div>
+      <div><strong>Décision demandée</strong><p style="margin-top:4px">Validation du PoC / budget / sponsor direction. Prochaine étape claire.</p></div>
+    </div>
+  </div>
+  <h3>Template Cahier des Charges PoC IA</h3>
+  <div class="card" style="margin-bottom:1.5rem">
+    <table style="margin-bottom:0">
+      <tr><td style="font-weight:600;width:30%;color:#333">Objectifs</td><td>Réduire le temps de traitement des [processus] de X % en Y semaines.</td></tr>
+      <tr><td style="font-weight:600;color:#333">Périmètre</td><td>Fonction : [ex. SAV]. Utilisateurs : [nb et profils]. Géographie / entité concernée.</td></tr>
+      <tr><td style="font-weight:600;color:#333">Données nécessaires</td><td>Volumétrie, format, lieu de stockage, qualité. Accord RGPD en place ? DPO informé ?</td></tr>
+      <tr><td style="font-weight:600;color:#333">Success metrics</td><td>KPI N°1 (cible + baseline). KPI N°2. Critère GO/NO-GO à J+90.</td></tr>
+      <tr><td style="font-weight:600;color:#333">Durée & phases</td><td>J0–J15 : setup. J15–J60 : test utilisateurs. J60–J90 : mesure & décision.</td></tr>
+      <tr><td style="font-weight:600;color:#333">Budget</td><td>[Fourchette €]. Ventilation : licence outil / intégrateur / formation / contingence 10 %.</td></tr>
+      <tr><td style="font-weight:600;color:#333">Équipe projet</td><td>Sponsor direction + référent métier + référent IT + prestataire si externe.</td></tr>
+      <tr><td style="font-weight:600;color:#333">Critères d'arrêt</td><td>Taux d'adoption &lt;20 % à J+45. Incident data. ROI estimé &lt;seuil de rentabilité.</td></tr>
+    </table>
+  </div>
+  <h3>Sources recommandées</h3>
+  <div class="grid2" style="font-size:12px">
+    <div class="card"><strong>Rapports de référence</strong><div class="pill-row" style="margin-top:8px"><span class="pill">Bpifrance Le Lab — IA PME/ETI 2025</span><span class="pill">INSEE TIC 2024</span><span class="pill">McKinsey Global AI Survey</span><span class="pill">Gartner AI Hype Cycle</span><span class="pill">Stanford AI Index</span></div></div>
+    <div class="card"><strong>Mots-clés de veille</strong><div class="pill-row" style="margin-top:8px"><span class="pill">IA générative PME France</span><span class="pill">EU AI Act conformité</span><span class="pill">ROI IA entreprise</span><span class="pill">shadow AI risques</span><span class="pill">Mistral AI souverain</span></div></div>
+    <div class="card"><strong>Organismes & aides</strong><div class="pill-row" style="margin-top:8px"><span class="pill">Bpifrance Prêt Numérique</span><span class="pill">France Num diagnostic</span><span class="pill">INESIA (sécurité IA)</span><span class="pill">OPCO formation IA</span><span class="pill">CCI Île-de-France</span></div></div>
+    <div class="card"><strong>Bases de données</strong><div class="pill-row" style="margin-top:8px"><span class="pill">Eurostat TIC entreprises</span><span class="pill">Spendesk dépenses IA</span><span class="pill">Statista IA France</span><span class="pill">CB Insights</span></div></div>
+  </div>
+  <h3 style="margin-top:1.5rem">Sources & hypothèses</h3>
+  <div class="card" style="font-size:12px;color:#666;line-height:1.8">
+    <strong>Données factuelles :</strong> INSEE enquête TIC 2024 · Bpifrance Le Lab (étude 1 209 dirigeants, oct–déc. 2024, publiée juin 2025) · Rockwell Automation via ActuIA · Spendesk 2024 · McKinsey Global Survey 2024 · Gartner 2025 · Stanford Global AI Index 2024.<br><br>
+    <strong>Hypothèses (marquées ~) :</strong> Adoption sectorielle détaillée interpolée à partir des moyennes INSEE + Eurostat. Impacts (% gains de productivité) issus de benchmarks sectoriels McKinsey/Gartner — à valider par des PoC internes avant toute projection. Coûts estimatifs basés sur les grilles tarifaires publiques des principaux éditeurs (janv. 2025) + retours terrain consultants.
+  </div>
+</div>
+
+</div><!-- end wrapper -->
+
+<footer>IA dans les PME & ETI françaises — Rapport Stratégique · PB Consultings · Données 2024–2025 · Généré le 26 avril 2026</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
